@@ -12,9 +12,17 @@ const contentTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  const requestedPath = req.url === '/' ? '/index.html' : req.url;
-  const filePath = path.join(PUBLIC_DIR, requestedPath);
+  const requestedUrl = new URL(req.url, `http://${req.headers.host}`);
+  const requestedPath = requestedUrl.pathname === '/' ? '/index.html' : requestedUrl.pathname;
+  const filePath = path.normalize(path.join(PUBLIC_DIR, requestedPath));
+  const relativePath = path.relative(PUBLIC_DIR, filePath);
   const extension = path.extname(filePath);
+
+  if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Acceso denegado');
+    return;
+  }
 
   fs.readFile(filePath, (error, content) => {
     if (error) {
