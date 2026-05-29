@@ -1,0 +1,674 @@
+[
+  {
+    "id": "SV-001",
+    "vendedor": "Ana Martínez",
+    "categoria": "Ropa",
+    "monto": 960.0,
+    "fecha": "2026-01-03"
+  },
+  {
+    "id": "SV-002",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Electrónica",
+    "monto": 1530.0,
+    "fecha": "2026-01-04"
+  },
+  {
+    "id": "SV-003",
+    "vendedor": "Ana Martínez",
+    "categoria": "Deportes",
+    "monto": 1060.0,
+    "fecha": "2026-01-05"
+  },
+  {
+    "id": "SV-004",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Hogar",
+    "monto": 1360.0,
+    "fecha": "2026-01-06"
+  },
+  {
+    "id": "SV-005",
+    "vendedor": "María García",
+    "categoria": "Ropa",
+    "monto": 1400.0,
+    "fecha": "2026-01-07"
+  },
+  {
+    "id": "SV-006",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Electrónica",
+    "monto": 1850.0,
+    "fecha": "2026-01-08"
+  },
+  {
+    "id": "SV-007",
+    "vendedor": "Laura Torres",
+    "categoria": "Alimentos",
+    "monto": 1150.0,
+    "fecha": "2026-01-09"
+  },
+  {
+    "id": "SV-008",
+    "vendedor": "Carlos López",
+    "categoria": "Hogar",
+    "monto": 1840.0,
+    "fecha": "2026-01-10"
+  },
+  {
+    "id": "SV-009",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Deportes",
+    "monto": 2110.0,
+    "fecha": "2026-01-12"
+  },
+  {
+    "id": "SV-010",
+    "vendedor": "Ana Martínez",
+    "categoria": "Alimentos",
+    "monto": 1760.0,
+    "fecha": "2026-01-14"
+  },
+  {
+    "id": "SV-011",
+    "vendedor": "María García",
+    "categoria": "Electrónica",
+    "monto": 4390.0,
+    "fecha": "2026-01-16"
+  },
+  {
+    "id": "SV-012",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Deportes",
+    "monto": 2200.0,
+    "fecha": "2026-01-17"
+  },
+  {
+    "id": "SV-013",
+    "vendedor": "Carlos López",
+    "categoria": "Ropa",
+    "monto": 2430.0,
+    "fecha": "2026-01-19"
+  },
+  {
+    "id": "SV-014",
+    "vendedor": "Laura Torres",
+    "categoria": "Electrónica",
+    "monto": 3600.0,
+    "fecha": "2026-01-20"
+  },
+  {
+    "id": "SV-015",
+    "vendedor": "Ana Martínez",
+    "categoria": "Hogar",
+    "monto": 3740.0,
+    "fecha": "2026-01-22"
+  },
+  {
+    "id": "SV-016",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Ropa",
+    "monto": 2810.0,
+    "fecha": "2026-01-23"
+  },
+  {
+    "id": "SV-017",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Alimentos",
+    "monto": 2510.0,
+    "fecha": "2026-01-25"
+  },
+  {
+    "id": "SV-018",
+    "vendedor": "María García",
+    "categoria": "Hogar",
+    "monto": 4520.0,
+    "fecha": "2026-01-27"
+  },
+  {
+    "id": "SV-019",
+    "vendedor": "Laura Torres",
+    "categoria": "Deportes",
+    "monto": 3290.0,
+    "fecha": "2026-01-29"
+  },
+  {
+    "id": "SV-020",
+    "vendedor": "Carlos López",
+    "categoria": "Alimentos",
+    "monto": 2990.0,
+    "fecha": "2026-01-30"
+  },
+  {
+    "id": "SV-021",
+    "vendedor": "Carlos López",
+    "categoria": "Alimentos",
+    "monto": 1120.0,
+    "fecha": "2026-02-01"
+  },
+  {
+    "id": "SV-022",
+    "vendedor": "Carlos López",
+    "categoria": "Electrónica",
+    "monto": 4430.0,
+    "fecha": "2026-02-01"
+  },
+  {
+    "id": "SV-023",
+    "vendedor": "Carlos López",
+    "categoria": "Hogar",
+    "monto": 4810.0,
+    "fecha": "2026-02-01"
+  },
+  {
+    "id": "SV-024",
+    "vendedor": "Ana Martínez",
+    "categoria": "Deportes",
+    "monto": 2120.0,
+    "fecha": "2026-02-03"
+  },
+  {
+    "id": "SV-025",
+    "vendedor": "Ana Martínez",
+    "categoria": "Ropa",
+    "monto": 3300.0,
+    "fecha": "2026-02-03"
+  },
+  {
+    "id": "SV-026",
+    "vendedor": "Ana Martínez",
+    "categoria": "Alimentos",
+    "monto": 4230.0,
+    "fecha": "2026-02-03"
+  },
+  {
+    "id": "SV-027",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Electrónica",
+    "monto": 3410.0,
+    "fecha": "2026-02-05"
+  },
+  {
+    "id": "SV-028",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Hogar",
+    "monto": 3950.0,
+    "fecha": "2026-02-05"
+  },
+  {
+    "id": "SV-029",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Deportes",
+    "monto": 4980.0,
+    "fecha": "2026-02-05"
+  },
+  {
+    "id": "SV-030",
+    "vendedor": "Laura Torres",
+    "categoria": "Ropa",
+    "monto": 2230.0,
+    "fecha": "2026-02-08"
+  },
+  {
+    "id": "SV-031",
+    "vendedor": "Laura Torres",
+    "categoria": "Alimentos",
+    "monto": 3000.0,
+    "fecha": "2026-02-08"
+  },
+  {
+    "id": "SV-032",
+    "vendedor": "Laura Torres",
+    "categoria": "Electrónica",
+    "monto": 1770.0,
+    "fecha": "2026-02-08"
+  },
+  {
+    "id": "SV-033",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Hogar",
+    "monto": 3880.0,
+    "fecha": "2026-02-10"
+  },
+  {
+    "id": "SV-034",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Deportes",
+    "monto": 5070.0,
+    "fecha": "2026-02-10"
+  },
+  {
+    "id": "SV-035",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Ropa",
+    "monto": 1680.0,
+    "fecha": "2026-02-10"
+  },
+  {
+    "id": "SV-036",
+    "vendedor": "María García",
+    "categoria": "Alimentos",
+    "monto": 3700.0,
+    "fecha": "2026-02-12"
+  },
+  {
+    "id": "SV-037",
+    "vendedor": "María García",
+    "categoria": "Electrónica",
+    "monto": 9890.0,
+    "fecha": "2026-02-12"
+  },
+  {
+    "id": "SV-038",
+    "vendedor": "María García",
+    "categoria": "Hogar",
+    "monto": 3090.0,
+    "fecha": "2026-02-12"
+  },
+  {
+    "id": "SV-039",
+    "vendedor": "Carlos López",
+    "categoria": "Deportes",
+    "monto": 4450.0,
+    "fecha": "2026-02-15"
+  },
+  {
+    "id": "SV-040",
+    "vendedor": "Carlos López",
+    "categoria": "Ropa",
+    "monto": 1210.0,
+    "fecha": "2026-02-15"
+  },
+  {
+    "id": "SV-041",
+    "vendedor": "Carlos López",
+    "categoria": "Alimentos",
+    "monto": 2240.0,
+    "fecha": "2026-02-15"
+  },
+  {
+    "id": "SV-042",
+    "vendedor": "Ana Martínez",
+    "categoria": "Electrónica",
+    "monto": 8280.0,
+    "fecha": "2026-02-17"
+  },
+  {
+    "id": "SV-043",
+    "vendedor": "Ana Martínez",
+    "categoria": "Hogar",
+    "monto": 2260.0,
+    "fecha": "2026-02-17"
+  },
+  {
+    "id": "SV-044",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Ropa",
+    "monto": 4430.0,
+    "fecha": "2026-02-19"
+  },
+  {
+    "id": "SV-045",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Alimentos",
+    "monto": 1720.0,
+    "fecha": "2026-02-19"
+  },
+  {
+    "id": "SV-046",
+    "vendedor": "Laura Torres",
+    "categoria": "Hogar",
+    "monto": 1320.0,
+    "fecha": "2026-02-22"
+  },
+  {
+    "id": "SV-047",
+    "vendedor": "Laura Torres",
+    "categoria": "Deportes",
+    "monto": 2490.0,
+    "fecha": "2026-02-22"
+  },
+  {
+    "id": "SV-048",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Alimentos",
+    "monto": 1540.0,
+    "fecha": "2026-02-24"
+  },
+  {
+    "id": "SV-049",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Electrónica",
+    "monto": 5320.0,
+    "fecha": "2026-02-24"
+  },
+  {
+    "id": "SV-050",
+    "vendedor": "María García",
+    "categoria": "Deportes",
+    "monto": 2880.0,
+    "fecha": "2026-02-26"
+  },
+  {
+    "id": "SV-051",
+    "vendedor": "María García",
+    "categoria": "Ropa",
+    "monto": 4100.0,
+    "fecha": "2026-02-26"
+  },
+  {
+    "id": "SV-052",
+    "vendedor": "María García",
+    "categoria": "Electrónica",
+    "monto": 1960.0,
+    "fecha": "2026-03-01"
+  },
+  {
+    "id": "SV-053",
+    "vendedor": "Laura Torres",
+    "categoria": "Electrónica",
+    "monto": 1890.0,
+    "fecha": "2026-03-01"
+  },
+  {
+    "id": "SV-054",
+    "vendedor": "Ana Martínez",
+    "categoria": "Electrónica",
+    "monto": 3020.0,
+    "fecha": "2026-03-02"
+  },
+  {
+    "id": "SV-055",
+    "vendedor": "María García",
+    "categoria": "Electrónica",
+    "monto": 3950.0,
+    "fecha": "2026-03-02"
+  },
+  {
+    "id": "SV-056",
+    "vendedor": "Carlos López",
+    "categoria": "Ropa",
+    "monto": 1280.0,
+    "fecha": "2026-03-03"
+  },
+  {
+    "id": "SV-057",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Ropa",
+    "monto": 1650.0,
+    "fecha": "2026-03-03"
+  },
+  {
+    "id": "SV-058",
+    "vendedor": "Laura Torres",
+    "categoria": "Electrónica",
+    "monto": 3320.0,
+    "fecha": "2026-03-03"
+  },
+  {
+    "id": "SV-059",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Ropa",
+    "monto": 1770.0,
+    "fecha": "2026-03-04"
+  },
+  {
+    "id": "SV-060",
+    "vendedor": "Carlos López",
+    "categoria": "Ropa",
+    "monto": 2240.0,
+    "fecha": "2026-03-04"
+  },
+  {
+    "id": "SV-061",
+    "vendedor": "Ana Martínez",
+    "categoria": "Hogar",
+    "monto": 2210.0,
+    "fecha": "2026-03-05"
+  },
+  {
+    "id": "SV-062",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Ropa",
+    "monto": 2640.0,
+    "fecha": "2026-03-05"
+  },
+  {
+    "id": "SV-063",
+    "vendedor": "María García",
+    "categoria": "Hogar",
+    "monto": 2880.0,
+    "fecha": "2026-03-06"
+  },
+  {
+    "id": "SV-064",
+    "vendedor": "Laura Torres",
+    "categoria": "Hogar",
+    "monto": 2420.0,
+    "fecha": "2026-03-06"
+  },
+  {
+    "id": "SV-065",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Alimentos",
+    "monto": 1610.0,
+    "fecha": "2026-03-07"
+  },
+  {
+    "id": "SV-066",
+    "vendedor": "Ana Martínez",
+    "categoria": "Hogar",
+    "monto": 3520.0,
+    "fecha": "2026-03-07"
+  },
+  {
+    "id": "SV-067",
+    "vendedor": "María García",
+    "categoria": "Hogar",
+    "monto": 4310.0,
+    "fecha": "2026-03-07"
+  },
+  {
+    "id": "SV-068",
+    "vendedor": "Carlos López",
+    "categoria": "Alimentos",
+    "monto": 2030.0,
+    "fecha": "2026-03-08"
+  },
+  {
+    "id": "SV-069",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Alimentos",
+    "monto": 2380.0,
+    "fecha": "2026-03-08"
+  },
+  {
+    "id": "SV-070",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Alimentos",
+    "monto": 2400.0,
+    "fecha": "2026-03-09"
+  },
+  {
+    "id": "SV-071",
+    "vendedor": "Carlos López",
+    "categoria": "Alimentos",
+    "monto": 2880.0,
+    "fecha": "2026-03-09"
+  },
+  {
+    "id": "SV-072",
+    "vendedor": "Laura Torres",
+    "categoria": "Deportes",
+    "monto": 2240.0,
+    "fecha": "2026-03-10"
+  },
+  {
+    "id": "SV-073",
+    "vendedor": "Ana Martínez",
+    "categoria": "Deportes",
+    "monto": 3260.0,
+    "fecha": "2026-03-10"
+  },
+  {
+    "id": "SV-074",
+    "vendedor": "María García",
+    "categoria": "Deportes",
+    "monto": 3980.0,
+    "fecha": "2026-03-11"
+  },
+  {
+    "id": "SV-075",
+    "vendedor": "Laura Torres",
+    "categoria": "Deportes",
+    "monto": 3180.0,
+    "fecha": "2026-03-11"
+  },
+  {
+    "id": "SV-076",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Electrónica",
+    "monto": 4680.0,
+    "fecha": "2026-03-12"
+  },
+  {
+    "id": "SV-077",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Electrónica",
+    "monto": 4700.0,
+    "fecha": "2026-03-12"
+  },
+  {
+    "id": "SV-078",
+    "vendedor": "Ana Martínez",
+    "categoria": "Deportes",
+    "monto": 4450.0,
+    "fecha": "2026-03-12"
+  },
+  {
+    "id": "SV-079",
+    "vendedor": "Carlos López",
+    "categoria": "Electrónica",
+    "monto": 5650.0,
+    "fecha": "2026-03-13"
+  },
+  {
+    "id": "SV-080",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Electrónica",
+    "monto": 6390.0,
+    "fecha": "2026-03-13"
+  },
+  {
+    "id": "SV-081",
+    "vendedor": "María García",
+    "categoria": "Ropa",
+    "monto": 3550.0,
+    "fecha": "2026-03-14"
+  },
+  {
+    "id": "SV-082",
+    "vendedor": "Laura Torres",
+    "categoria": "Ropa",
+    "monto": 2830.0,
+    "fecha": "2026-03-15"
+  },
+  {
+    "id": "SV-083",
+    "vendedor": "Ana Martínez",
+    "categoria": "Ropa",
+    "monto": 3960.0,
+    "fecha": "2026-03-15"
+  },
+  {
+    "id": "SV-084",
+    "vendedor": "Carlos López",
+    "categoria": "Hogar",
+    "monto": 4100.0,
+    "fecha": "2026-03-16"
+  },
+  {
+    "id": "SV-085",
+    "vendedor": "María García",
+    "categoria": "Ropa",
+    "monto": 1060.0,
+    "fecha": "2026-03-16"
+  },
+  {
+    "id": "SV-086",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Hogar",
+    "monto": 4630.0,
+    "fecha": "2026-03-17"
+  },
+  {
+    "id": "SV-087",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Hogar",
+    "monto": 1030.0,
+    "fecha": "2026-03-17"
+  },
+  {
+    "id": "SV-088",
+    "vendedor": "Carlos López",
+    "categoria": "Hogar",
+    "monto": 1520.0,
+    "fecha": "2026-03-18"
+  },
+  {
+    "id": "SV-089",
+    "vendedor": "Ana Martínez",
+    "categoria": "Alimentos",
+    "monto": 3560.0,
+    "fecha": "2026-03-19"
+  },
+  {
+    "id": "SV-090",
+    "vendedor": "María García",
+    "categoria": "Alimentos",
+    "monto": 980.0,
+    "fecha": "2026-03-19"
+  },
+  {
+    "id": "SV-091",
+    "vendedor": "Laura Torres",
+    "categoria": "Alimentos",
+    "monto": 950.0,
+    "fecha": "2026-03-20"
+  },
+  {
+    "id": "SV-092",
+    "vendedor": "Ana Martínez",
+    "categoria": "Alimentos",
+    "monto": 1520.0,
+    "fecha": "2026-03-20"
+  },
+  {
+    "id": "SV-093",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Deportes",
+    "monto": 980.0,
+    "fecha": "2026-03-21"
+  },
+  {
+    "id": "SV-094",
+    "vendedor": "Carlos López",
+    "categoria": "Deportes",
+    "monto": 1420.0,
+    "fecha": "2026-03-21"
+  },
+  {
+    "id": "SV-095",
+    "vendedor": "Diego Ramírez",
+    "categoria": "Deportes",
+    "monto": 1840.0,
+    "fecha": "2026-03-22"
+  },
+  {
+    "id": "SV-096",
+    "vendedor": "Pedro Sánchez",
+    "categoria": "Deportes",
+    "monto": 1980.0,
+    "fecha": "2026-03-22"
+  }
+]

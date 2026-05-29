@@ -1,0 +1,27 @@
+SalesView project rules:
+
+- Design system colors:
+  - Main background: #F1F5F9
+  - Card background: #FFFFFF
+  - Primary: #1E3A5F
+  - Positive metric: #10B981
+  - Negative metric: #EF4444
+  - Main text: #0F172A
+  - Secondary text: #64748B
+  - Borders and separators: #E2E8F0
+  - Category colors:
+    - Electrónica: #3B82F6
+    - Ropa: #8B5CF6
+    - Hogar: #F59E0B
+    - Alimentos: #10B981
+    - Deportes: #EF4444
+
+- Keep each React component in its own file under `src/components/`.
+- The app is a single-page, read-only dashboard. Do not add routing or multiple pages.
+- Data is mocked and read from local JSON files in `data/`; do not connect external APIs,
+  databases, realtime services, or persistence.
+- Do not add login, authentication, user management, editing flows, PDF/Excel export,
+  dark mode, notifications, alerts, tooltips, popovers, or complex animation systems.
+- Do not use charting libraries such as Chart.js, Recharts, or D3. Visual bars must be
+  implemented with CSS and dynamic widths.
+- Keep styling executive, clean, professional, and focused on legible sales metrics.
