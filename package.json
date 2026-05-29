@@ -1,0 +1,10 @@
+{
+  "name": "mi-servidor-node-mb",
+  "version": "1.0.0",
+  "description": "Servidor basico con Node, HTML y JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC"
+}
