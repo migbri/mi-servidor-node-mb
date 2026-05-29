@@ -1,0 +1,26 @@
+[
+  {
+    "nombre": "María García",
+    "color": "#1E3A5F"
+  },
+  {
+    "nombre": "Carlos López",
+    "color": "#2563EB"
+  },
+  {
+    "nombre": "Ana Martínez",
+    "color": "#7C3AED"
+  },
+  {
+    "nombre": "Pedro Sánchez",
+    "color": "#D97706"
+  },
+  {
+    "nombre": "Laura Torres",
+    "color": "#059669"
+  },
+  {
+    "nombre": "Diego Ramírez",
+    "color": "#DC2626"
+  }
+]
