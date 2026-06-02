@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 
 const RAE_BASE_URL = 'https://dle.rae.es';
 const DEFAULT_USER_AGENT =
-  'rae-api-example/1.0 (+https://github.com/migbri/mi-servidor-node-mb)';
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36';
 
 export class RaeLookupError extends Error {
   constructor(message, statusCode = 500) {
@@ -41,7 +41,8 @@ export async function lookupRaeTerm(term, options = {}) {
   const sourceUrl = buildRaeUrl(word);
   const response = await fetchImpl(sourceUrl, {
     headers: {
-      accept: 'text/html,application/xhtml+xml',
+      accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'accept-language': 'es-ES,es;q=0.9,en;q=0.8',
       'user-agent': options.userAgent ?? DEFAULT_USER_AGENT,
     },
   });
