@@ -1,0 +1,535 @@
+{
+  "name": "JobHunterAI",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7b8e7c51-6e26-4f70-96fa-1db40a7298fb",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "c0b0e7c7-2506-48a9-8a0a-fde6e971f646",
+      "name": "Schedule Trigger - Diario 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1280,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "keywords",
+              "name": "keywords",
+              "value": "Desarrollador Backend",
+              "type": "string"
+            },
+            {
+              "id": "location",
+              "name": "location",
+              "value": "Remoto",
+              "type": "string"
+            },
+            {
+              "id": "job_type",
+              "name": "job_type",
+              "value": "Full-time",
+              "type": "string"
+            },
+            {
+              "id": "experience_level",
+              "name": "experience_level",
+              "value": "Mid-Senior level",
+              "type": "string"
+            },
+            {
+              "id": "salary_min",
+              "name": "salary_min",
+              "value": "60000",
+              "type": "string"
+            },
+            {
+              "id": "salary_max",
+              "name": "salary_max",
+              "value": "80000",
+              "type": "string"
+            },
+            {
+              "id": "posted_date",
+              "name": "posted_date",
+              "value": "Past week",
+              "type": "string"
+            },
+            {
+              "id": "exclude_companies",
+              "name": "exclude_companies",
+              "value": "Acme Corp, Globex Corporation",
+              "type": "string"
+            },
+            {
+              "id": "negative_keywords",
+              "name": "negative_keywords",
+              "value": "sales, ventas, comercial, junior",
+              "type": "string"
+            },
+            {
+              "id": "user_skills",
+              "name": "user_skills",
+              "value": "Python, Django, REST API, PostgreSQL, AWS",
+              "type": "string"
+            },
+            {
+              "id": "max_pages",
+              "name": "max_pages",
+              "value": "2",
+              "type": "string"
+            },
+            {
+              "id": "min_skill_matches",
+              "name": "min_skill_matches",
+              "value": "1",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f06ba751-8398-4fa9-a34f-c32aa438d5cb",
+      "name": "Set - Parametros de Busqueda",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1020,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst splitList = (value) => {\n  if (Array.isArray(value)) return value.map(String).map((item) => item.trim()).filter(Boolean);\n  if (value === undefined || value === null || value === '') return [];\n  return String(value).split(',').map((item) => item.trim()).filter(Boolean);\n};\nconst optionalNumber = (value) => {\n  if (value === undefined || value === null || value === '') return undefined;\n  const numberValue = Number(value);\n  return Number.isFinite(numberValue) ? numberValue : undefined;\n};\nreturn [{\n  json: {\n    keywords: String(raw.keywords || '').trim(),\n    location: String(raw.location || '').trim(),\n    job_type: String(raw.job_type || '').trim(),\n    experience_level: String(raw.experience_level || '').trim(),\n    salary_min: optionalNumber(raw.salary_min),\n    salary_max: optionalNumber(raw.salary_max),\n    posted_date: String(raw.posted_date || '').trim(),\n    exclude_companies: splitList(raw.exclude_companies),\n    negative_keywords: splitList(raw.negative_keywords),\n    user_skills: splitList(raw.user_skills),\n    max_pages: Math.max(1, Math.min(10, Number(raw.max_pages || 1))),\n    min_skill_matches: Math.max(0, Number(raw.min_skill_matches || 1)),\n    provider: 'linkedin-compatible-api'\n  }\n}];"
+      },
+      "id": "37e9b2be-5ca6-4f07-a2d1-2c35b8e21adc",
+      "name": "Code - Validar Parametros",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const config = $input.first().json;\nconst pages = [];\nfor (let page = 1; page <= config.max_pages; page += 1) {\n  pages.push({\n    json: {\n      ...config,\n      page,\n      limit: 25\n    }\n  });\n}\nreturn pages;"
+      },
+      "id": "dc99aa74-4b0a-488f-8540-4e2d8f51e98a",
+      "name": "Code - Crear Paginas de Busqueda",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.LINKEDIN_JOBS_API_URL || 'https://api.example.com/linkedin/jobs/search' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "keywords",
+              "value": "={{ $json.keywords }}"
+            },
+            {
+              "name": "location",
+              "value": "={{ $json.location }}"
+            },
+            {
+              "name": "job_type",
+              "value": "={{ $json.job_type }}"
+            },
+            {
+              "name": "experience_level",
+              "value": "={{ $json.experience_level }}"
+            },
+            {
+              "name": "salary_min",
+              "value": "={{ $json.salary_min || '' }}"
+            },
+            {
+              "name": "salary_max",
+              "value": "={{ $json.salary_max || '' }}"
+            },
+            {
+              "name": "posted_date",
+              "value": "={{ $json.posted_date }}"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $json.limit }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $env.LINKEDIN_API_KEY ? `Bearer ${$env.LINKEDIN_API_KEY}` : '' }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.LINKEDIN_API_KEY || '' }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "67510c7c-5b8f-49ca-b5a6-dfbc36fb863f",
+      "name": "HTTP - Buscar Jobs LinkedIn/Proxy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -280,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const inputItems = $input.all();\nconst get = (object, paths, fallback = '') => {\n  for (const path of paths) {\n    const value = path.split('.').reduce((current, key) => current?.[key], object);\n    if (value !== undefined && value !== null && value !== '') return value;\n  }\n  return fallback;\n};\nconst asArray = (value) => {\n  if (Array.isArray(value)) return value;\n  if (value && typeof value === 'object') return [value];\n  return [];\n};\nconst stripHtml = (value) => String(value || '')\n  .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n  .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n  .replace(/<[^>]+>/g, ' ')\n  .replace(/&nbsp;/g, ' ')\n  .replace(/&amp;/g, '&')\n  .replace(/&lt;/g, '<')\n  .replace(/&gt;/g, '>')\n  .replace(/\\s+/g, ' ')\n  .trim();\nconst simpleHash = (value) => {\n  let hash = 0;\n  const text = String(value || '');\n  for (let index = 0; index < text.length; index += 1) {\n    hash = ((hash << 5) - hash) + text.charCodeAt(index);\n    hash |= 0;\n  }\n  return `generated-${Math.abs(hash)}`;\n};\nconst extractJobs = (payload) => {\n  if (Array.isArray(payload)) return payload;\n  const candidates = [\n    payload?.data?.jobs,\n    payload?.data?.items,\n    payload?.data?.results,\n    payload?.data?.elements,\n    payload?.jobs,\n    payload?.items,\n    payload?.results,\n    payload?.elements,\n    payload?.data\n  ];\n  for (const candidate of candidates) {\n    if (Array.isArray(candidate)) return candidate;\n  }\n  return [];\n};\nconst normalized = [];\nfor (const responseItem of inputItems) {\n  if (responseItem.json?.error) continue;\n  const jobs = extractJobs(responseItem.json);\n  for (const job of jobs) {\n    const title = stripHtml(get(job, ['title', 'jobTitle', 'position', 'name']));\n    const company = stripHtml(get(job, ['company', 'companyName', 'company.name', 'employer', 'organization.name']));\n    const location = stripHtml(get(job, ['location', 'formattedLocation', 'jobLocation', 'place', 'workplace']));\n    const url = get(job, ['url', 'jobUrl', 'applyUrl', 'link', 'detailsUrl']);\n    const rawDescription = get(job, ['description', 'descriptionText', 'jobDescription', 'summary', 'snippet']);\n    const description = stripHtml(rawDescription);\n    const rawId = get(job, ['id', 'jobId', 'job_id', 'entityUrn', 'urn', 'trackingUrn']);\n    const id = String(rawId || simpleHash(`${title}|${company}|${location}|${url}`));\n    if (!title || !company) continue;\n    normalized.push({\n      json: {\n        source: 'LinkedIn Jobs compatible API',\n        id,\n        title,\n        company,\n        location,\n        url,\n        posted_date: get(job, ['postedDate', 'listedAt', 'listedAtDate', 'createdAt', 'datePosted', 'publishedAt']),\n        experience_level: stripHtml(get(job, ['experienceLevel', 'seniorityLevel', 'seniority', 'experience'])),\n        job_type: stripHtml(get(job, ['jobType', 'employmentType', 'workType', 'type'])),\n        salary: stripHtml(get(job, ['salary', 'salaryRange', 'compensation', 'compensationText'])),\n        description,\n        status: 'New',\n        discovered_at: new Date().toISOString()\n      }\n    });\n  }\n}\nreturn normalized;"
+      },
+      "id": "eb119658-7449-4a03-ad48-3e45ba8016f9",
+      "name": "Code - Normalizar Ofertas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nconst config = $('Code - Validar Parametros').first().json;\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.processedJobIds) staticData.processedJobIds = {};\nconst lower = (value) => String(value || '').toLowerCase();\nconst escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\nconst containsAny = (haystack, needles) => needles.some((needle) => lower(haystack).includes(lower(needle)));\nconst matchesSkill = (text, skill) => {\n  const escaped = escapeRegExp(skill);\n  const simpleWords = /^[a-z0-9 #.+-]+$/i.test(skill);\n  if (simpleWords) return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i').test(text);\n  return lower(text).includes(lower(skill));\n};\nconst output = [];\nfor (const item of items) {\n  const job = item.json;\n  if (!job.id || staticData.processedJobIds[job.id]) continue;\n  if (containsAny(job.company, config.exclude_companies)) continue;\n  const searchableText = `${job.title} ${job.company} ${job.description}`;\n  if (containsAny(searchableText, config.negative_keywords)) continue;\n  const matchedSkills = config.user_skills.filter((skill) => matchesSkill(searchableText, skill));\n  if (config.user_skills.length > 0 && matchedSkills.length < config.min_skill_matches) continue;\n  const skillScore = config.user_skills.length === 0 ? 1 : matchedSkills.length / config.user_skills.length;\n  staticData.processedJobIds[job.id] = new Date().toISOString();\n  output.push({\n    json: {\n      ...job,\n      matched_skills: matchedSkills,\n      skill_match_count: matchedSkills.length,\n      skill_score: Number(skillScore.toFixed(2)),\n      status: 'New'\n    }\n  });\n}\nreturn output;"
+      },
+      "id": "0d596c03-7b43-44bc-8c7c-7050f078df21",
+      "name": "Code - Filtrar Puntuar Deduplicar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "has-id",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "03ecab0c-ad53-4ba0-bfdb-26995f93ea70",
+      "name": "IF - Hay Ofertas Nuevas",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((item) => {\n  const job = item.json;\n  return {\n    json: {\n      job_id: job.id,\n      titulo_puesto: job.title,\n      empresa: job.company,\n      ubicacion: job.location,\n      url: job.url,\n      fecha_publicacion: job.posted_date,\n      nivel_experiencia: job.experience_level,\n      tipo_empleo: job.job_type,\n      salario: job.salary,\n      habilidades_coincidentes: (job.matched_skills || []).join(', '),\n      score_habilidades: job.skill_score,\n      descripcion_resumen: String(job.description || '').slice(0, 500),\n      estado: job.status || 'New',\n      fecha_descubrimiento: job.discovered_at\n    }\n  };\n});"
+      },
+      "id": "cc8223d6-ce57-423e-90fd-dc219260282e",
+      "name": "Code - Preparar Filas Exportacion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Ofertas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "6e4886b6-e4be-44e3-bd0e-111b5e27abdd",
+      "name": "Google Sheets - Append Ofertas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1020,
+        -80
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const jobs = $input.all().map((item) => item.json);\nif (jobs.length === 0) return [];\nconst escapeHtml = (value) => String(value || '')\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/\"/g, '&quot;')\n  .replace(/'/g, '&#39;');\nconst listItems = jobs.map((job) => {\n  const link = job.url ? `<a href=\"${escapeHtml(job.url)}\">Ver oferta</a>` : 'Sin URL';\n  return `<li><strong>${escapeHtml(job.titulo_puesto)}</strong> - ${escapeHtml(job.empresa)} (${escapeHtml(job.ubicacion)})<br/>Skills: ${escapeHtml(job.habilidades_coincidentes)}<br/>${link}</li>`;\n}).join('');\nreturn [{\n  json: {\n    to: $env.USER_EMAIL,\n    subject: `Nuevas ofertas laborales encontradas - JobHunterAI (${jobs.length})`,\n    html: `<h2>JobHunterAI encontro ${jobs.length} oferta(s) nueva(s)</h2><ul>${listItems}</ul><p>Revisa la hoja de Google Sheets para marcar estado: Aplicada, Interesado o Descartada.</p>`,\n    text: jobs.map((job) => `${job.titulo_puesto} - ${job.empresa} - ${job.ubicacion} - ${job.url}`).join('\\n')\n  }\n}];"
+      },
+      "id": "f62421aa-8b94-4675-b346-35a9237d9c2e",
+      "name": "Code - Crear Resumen Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SMTP_FROM || $env.SMTP_USER }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "c14fbab1-b3f3-42b5-a368-62f885f5a3d4",
+      "name": "Email - Notificar Nuevas Ofertas",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        -80
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_SMTP_CREDENTIAL_ID",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set - Parametros de Busqueda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger - Diario 08:00": {
+      "main": [
+        [
+          {
+            "node": "Set - Parametros de Busqueda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Parametros de Busqueda": {
+      "main": [
+        [
+          {
+            "node": "Code - Validar Parametros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Validar Parametros": {
+      "main": [
+        [
+          {
+            "node": "Code - Crear Paginas de Busqueda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Crear Paginas de Busqueda": {
+      "main": [
+        [
+          {
+            "node": "HTTP - Buscar Jobs LinkedIn/Proxy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP - Buscar Jobs LinkedIn/Proxy": {
+      "main": [
+        [
+          {
+            "node": "Code - Normalizar Ofertas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Normalizar Ofertas": {
+      "main": [
+        [
+          {
+            "node": "Code - Filtrar Puntuar Deduplicar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Filtrar Puntuar Deduplicar": {
+      "main": [
+        [
+          {
+            "node": "IF - Hay Ofertas Nuevas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Hay Ofertas Nuevas": {
+      "main": [
+        [
+          {
+            "node": "Code - Preparar Filas Exportacion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Code - Preparar Filas Exportacion": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Append Ofertas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Append Ofertas": {
+      "main": [
+        [
+          {
+            "node": "Code - Crear Resumen Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Crear Resumen Email": {
+      "main": [
+        [
+          {
+            "node": "Email - Notificar Nuevas Ofertas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid",
+    "saveManualExecutions": true
+  },
+  "versionId": "36aa8ac7-4eef-4ff8-997c-3fb76da2fe05",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "JobHunterAI",
+  "tags": [
+    {
+      "name": "automation"
+    },
+    {
+      "name": "jobs"
+    }
+  ]
+}
