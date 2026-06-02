@@ -1,0 +1,27 @@
+{
+  "name": "mi-servidor-node-mb",
+  "version": "1.0.0",
+  "description": "API Node para consultar definiciones del DLE de la RAE.",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/migbri/mi-servidor-node-mb.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/migbri/mi-servidor-node-mb/issues"
+  },
+  "homepage": "https://github.com/migbri/mi-servidor-node-mb#readme",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "express": "^5.2.1"
+  },
+  "type": "module"
+}
