@@ -1,8 +1,14 @@
+import https from 'node:https';
+
 import * as cheerio from 'cheerio';
 
 const RAE_BASE_URL = 'https://dle.rae.es';
 const DEFAULT_USER_AGENT =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36';
+const DEFAULT_HEADERS = {
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
+};
 
 export class RaeLookupError extends Error {
   constructor(message, statusCode = 500) {
@@ -32,20 +38,10 @@ export function buildRaeUrl(term) {
 
 export async function lookupRaeTerm(term, options = {}) {
   const word = normalizeSearchTerm(term);
-  const fetchImpl = options.fetchImpl ?? globalThis.fetch;
-
-  if (!fetchImpl) {
-    throw new RaeLookupError('Este entorno no tiene fetch disponible.', 500);
-  }
-
   const sourceUrl = buildRaeUrl(word);
-  const response = await fetchImpl(sourceUrl, {
-    headers: {
-      accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'accept-language': 'es-ES,es;q=0.9,en;q=0.8',
-      'user-agent': options.userAgent ?? DEFAULT_USER_AGENT,
-    },
-  });
+  const response = options.fetchImpl
+    ? await options.fetchImpl(sourceUrl, { headers: buildHeaders(options) })
+    : await fetchHtml(sourceUrl, options);
 
   if (response.status === 404) {
     throw new RaeLookupError(`No se encontró "${word}" en el DLE.`, 404);
@@ -92,6 +88,55 @@ export function parseRaeHtml(html, { requestedWord, sourceUrl } = {}) {
     source: sourceUrl,
     etymology: etymology || null,
     definitions,
+  };
+}
+
+function fetchHtml(sourceUrl, options) {
+  return new Promise((resolve, reject) => {
+    const request = https.get(
+      sourceUrl,
+      {
+        headers: buildHeaders(options),
+        timeout: options.timeoutMs ?? 10000,
+      },
+      (response) => {
+        const status = response.statusCode ?? 0;
+        const location = response.headers.location;
+
+        if (status >= 300 && status < 400 && location) {
+          response.resume();
+          fetchHtml(new URL(location, sourceUrl).toString(), options)
+            .then(resolve)
+            .catch(reject);
+          return;
+        }
+
+        let body = '';
+        response.setEncoding('utf8');
+        response.on('data', (chunk) => {
+          body += chunk;
+        });
+        response.on('end', () => {
+          resolve({
+            status,
+            ok: status >= 200 && status < 300,
+            text: async () => body,
+          });
+        });
+      },
+    );
+
+    request.on('timeout', () => {
+      request.destroy(new RaeLookupError('Tiempo de espera consultando la RAE.', 504));
+    });
+    request.on('error', reject);
+  });
+}
+
+function buildHeaders(options = {}) {
+  return {
+    ...DEFAULT_HEADERS,
+    'User-Agent': options.userAgent ?? DEFAULT_USER_AGENT,
   };
 }
 
